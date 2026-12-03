@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qwik Service Automotive | Voice Assistant</title>
+  <meta name="description" content="Call the Qwik Service Automotive voice assistant to schedule, inspect, cancel, reschedule, or check appointment status." />
+  <style>
+    :root {
+      --bg: #07111f;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warning: #facc15;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.25), transparent 32rem),
+        radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.18), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 40px 0 72px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 56px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-size: 1.35rem;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04111f;
+      font-weight: 900;
+      box-shadow: 0 12px 36px rgba(56, 189, 248, 0.25);
+    }
+
+    .status-pill {
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .side-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero-card {
+      padding: 48px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: -0.07em;
+      margin: 0 0 24px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+      line-height: 1.7;
+      margin: 0 0 34px;
+      max-width: 720px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 34px;
+    }
+
+    .callout {
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      background: rgba(250, 204, 21, 0.08);
+      color: #fef3c7;
+      border-radius: 18px;
+      padding: 14px 16px;
+      line-height: 1.5;
+    }
+
+    .primary-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04111f;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 14px 18px;
+      font-weight: 900;
+      box-shadow: 0 18px 46px rgba(56, 189, 248, 0.25);
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .side-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .panel-title {
+      font-size: 1.25rem;
+      font-weight: 850;
+      margin: 0;
+      letter-spacing: -0.03em;
+    }
+
+    .task-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .task-list li {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 12px;
+      align-items: start;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .icon {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #bae6fd;
+      font-size: 1rem;
+    }
+
+    .script-box {
+      margin-top: 32px;
+      padding: 24px;
+      border-radius: 22px;
+      border: 1px solid var(--card-border);
+      background: rgba(0, 0, 0, 0.16);
+    }
+
+    .script-box h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+    }
+
+    .script-box p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .xapp-box {
+      margin-top: 32px;
+      padding: 24px;
+      border-radius: 22px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .xapp-box h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+    }
+
+    .xapp-box p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .xapp-box a {
+      color: #bae6fd;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    footer {
+      margin-top: 42px;
+      color: rgba(203, 213, 225, 0.72);
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      header,
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero-card {
+        padding: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">QS</div>
+        <span>Qwik Service Automotive</span>
+      </div>
+      <div class="status-pill">Voice assistant demo</div>
+    </header>
+
+    <section class="hero" aria-label="Qwik Service voice assistant demo">
+      <div class="hero-card">
+        <div class="eyebrow">Live Click-to-Call Experience</div>
+        <h1>Manage your vehicle appointment by voice.</h1>
+        <p class="lead">
+          Call the Qwik Service Automotive assistant to schedule service, book an inspection,
+          check appointment status, reschedule, cancel, or ask a service question.
+        </p>
+
+        <div class="actions">
+          <a class="primary-button" href="#" onclick="return false;" aria-label="Use the phone button in the bottom-right corner to start the call">
+            <span aria-hidden="true">&#9742;</span>
+            Use the phone button to call
+          </a>
+          <span class="hint">Look for the phone icon in the bottom-right corner.</span>
+        </div>
+
+        <div class="callout">
+          For the smoothest voice demo, speak clearly and answer one prompt at a time.
+          Example: “I want to schedule a technical appointment.”
+        </div>
+
+        <div class="xapp-box">
+          <h2>Cancelling an appointment</h2>
+          <p>
+            When you cancel by voice, the assistant shows your appointment on a card and says a short code.
+            Open <a href="https://static-trial.cognigy.ai" target="_blank" rel="noopener">https://static-trial.cognigy.ai</a>
+            in a new tab, type the code, and choose Keep or Cancel.
+          </p>
+        </div>
+
+        <div class="script-box">
+          <h2>Suggested demo phrase</h2>
+          <p>
+            “Hi, I want to schedule a technical appointment.” Then follow the prompts for identity verification,
+            service type, region, location, date, time, and confirmation.
+          </p>
+        </div>
+      </div>
+
+      <aside class="side-card" aria-label="Assistant capabilities">
+        <h2 class="panel-title">What this assistant can help with</h2>
+        <ul class="task-list">
+          <li><span class="icon">1</span><span>Schedule a technical service appointment.</span></li>
+          <li><span class="icon">2</span><span>Book a certified vehicle inspection.</span></li>
+          <li><span class="icon">3</span><span>Check the status of an existing appointment.</span></li>
+          <li><span class="icon">4</span><span>Cancel or reschedule an appointment.</span></li>
+          <li><span class="icon">5</span><span>Answer common automotive service questions.</span></li>
+        </ul>
+      </aside>
+    </section>
+
+    <footer>
+      Capstone demo page for Qwik Service Automotive. Powered by Cognigy Voice Gateway.
+    </footer>
+  </main>
+
+  <script src="https://github.com/Cognigy/click-to-call-widget/releases/latest/download/webRTCWidget.js"></script>
+<script>
+	addEventListener("load", (event) => {if (window.initWebRTCWidget) {window.initWebRTCWidget("https://endpoint-trial.cognigy.ai/6717ae99b53b622f75e6c83519fe6e15cb710ed57570057b8f707f9fd307b5ff")}});
+</script>
+</body>
+</html>
